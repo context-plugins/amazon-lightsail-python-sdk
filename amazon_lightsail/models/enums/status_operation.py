@@ -1,0 +1,19 @@
+from enum import Enum
+from typing import Annotated, TypeAlias
+
+from ...core import open_enum_validator
+
+
+class StatusOperation(str, Enum):
+    """The status of the operation."""
+
+    NOT_STARTED = "NotStarted"
+    STARTED = "Started"
+    FAILED = "Failed"
+    COMPLETED = "Completed"
+    SUCCEEDED = "Succeeded"
+
+    __str__ = str.__str__
+
+
+StatusOperationOrStr: TypeAlias = Annotated[StatusOperation | str, open_enum_validator(StatusOperation)]

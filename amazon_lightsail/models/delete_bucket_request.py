@@ -1,0 +1,24 @@
+from __future__ import annotations
+
+from pydantic import Field
+from typing_extensions import NotRequired, TypedDict
+
+from ..core import UNSET, Optional, SdkBaseModel
+
+
+class DeleteBucketRequest(SdkBaseModel):
+    bucket_name: str = Field(alias="bucketName")
+    """The name of the bucket to delete. Use the GetBuckets action to get a list of bucket names that you can
+    specify."""
+
+    force_delete: Optional[bool] = Field(default=UNSET, alias="forceDelete")
+    """A Boolean value that indicates whether to force delete the bucket. You must force delete the bucket if it has one
+    of the following conditions: The bucket is the origin of a distribution. The bucket has instances that were granted
+    access to it using the SetResourceAccessForBucket action. The bucket has objects. The bucket has access keys. Force
+    deleting a bucket might impact other resources that rely on the bucket, such as instances, distributions, or
+    software that use the issued access keys."""
+
+
+class DeleteBucketRequestDict(TypedDict):
+    bucket_name: str
+    force_delete: NotRequired[bool]

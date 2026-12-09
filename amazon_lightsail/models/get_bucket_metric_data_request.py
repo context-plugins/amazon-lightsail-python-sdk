@@ -1,0 +1,54 @@
+from __future__ import annotations
+
+from pydantic import Field
+from typing_extensions import TypedDict
+
+from ..core import RFC3339DateTime, SdkBaseModel
+from .enums.metric_name_amazon_lightsail_buckets_api import MetricNameAmazonLightsailBucketsApiOrStr
+from .enums.statistic_amazon_lightsail_buckets_api import StatisticAmazonLightsailBucketsApiOrStr
+from .enums.unit_amazon_lightsail_buckets_api import UnitAmazonLightsailBucketsApiOrStr
+
+
+class GetBucketMetricDataRequest(SdkBaseModel):
+    bucket_name: str = Field(alias="bucketName")
+    """The name of the bucket for which to get metric data."""
+
+    metric_name: MetricNameAmazonLightsailBucketsApiOrStr = Field(alias="metricName")
+    """The metric for which you want to return information. Valid bucket metric names are listed below, along with the
+    most useful statistics to include in your request, and the published unit value. These bucket metrics are reported
+    once per day. BucketSizeBytes - The amount of data in bytes stored in a bucket. This value is calculated by summing
+    the size of all objects in the bucket (including object versions), including the size of all parts for all
+    incomplete multipart uploads to the bucket. Statistics: The most useful statistic is Maximum. Unit: The published
+    unit is Bytes. NumberOfObjects - The"""
+
+    start_time: RFC3339DateTime = Field(alias="startTime")
+    """The timestamp indicating the earliest data to be returned."""
+
+    end_time: RFC3339DateTime = Field(alias="endTime")
+    """The timestamp indicating the latest data to be returned."""
+
+    period: int
+    """The granularity, in seconds, of the returned data points. Bucket storage metrics are reported once per day.
+    Therefore, you should specify a period of 86400 seconds, which is the number of seconds in a day."""
+
+    statistics: list[StatisticAmazonLightsailBucketsApiOrStr]
+    """The statistic for the metric. The following statistics are available: Minimum - The lowest value observed during
+    the specified period. Use this value to determine low volumes of activity for your application. Maximum - The
+    highest value observed during the specified period. Use this value to determine high volumes of activity for your
+    application. Sum - The sum of all values submitted for the matching metric. You can use this statistic to determine
+    the total volume of a metric. Average - The value of Sum / SampleCount during the specified period. By comparing
+    this statistic with the Minimum an"""
+
+    unit: UnitAmazonLightsailBucketsApiOrStr
+    """The unit for the metric data request. Valid units depend on the metric data being requested. For the valid units
+    with each available metric, see the metricName parameter."""
+
+
+class GetBucketMetricDataRequestDict(TypedDict):
+    bucket_name: str
+    metric_name: MetricNameAmazonLightsailBucketsApiOrStr
+    start_time: RFC3339DateTime
+    end_time: RFC3339DateTime
+    period: int
+    statistics: list[StatisticAmazonLightsailBucketsApiOrStr]
+    unit: UnitAmazonLightsailBucketsApiOrStr
